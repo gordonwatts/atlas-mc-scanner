@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import awkward as ak
 import numpy as np
 from dataclasses import dataclass
@@ -37,11 +39,13 @@ def summarize_particles(
     ds_name: str,
     container_name: str = "TruthBSMWithDecayParticles",
     no_abs: bool = False,
+    *,
+    on_rucio_sample: Callable[[], None] | None = None,
 ) -> List[ParticleSummary]:
     """Return a summary of particles found in the dataset."""
 
     q = query(container_name)
-    result = run_query(q, ds_name)
+    result = run_query(q, ds_name, on_rucio_sample)
 
     # now, collate everything by particle id to get a count.
     total_events = len(result)

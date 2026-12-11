@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
@@ -58,6 +59,8 @@ def execute_decay(
     data_set_name: str,
     particle_name: str,
     container_name: str = "TruthBSMWithDecayParticles",
+    *,
+    on_rucio_sample: Callable[[], None] | None = None,
 ) -> List[DecaySummary]:
     """Return decay frequencies for a particular particle.
 
@@ -71,7 +74,7 @@ def execute_decay(
 
     # Run the query.
     q = query(pdgid, container_name)
-    all_results = run_query(q, data_set_name)
+    all_results = run_query(q, data_set_name, on_rucio_sample)
     result = all_results["decay_pdgId"]
     none_count = all_results["none_count"]
 

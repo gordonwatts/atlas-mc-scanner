@@ -1,3 +1,4 @@
+from collections.abc import Callable
 import logging
 import os
 from pathlib import Path
@@ -127,8 +128,8 @@ def install_sx_local():
     return codegen_name, "local-backend", adaptor
 
 
-def run_query(query, ds_name: str):
-    """Build a ServiceX spec from the given query and dataset."""
+def run_query(query, ds_name: str, on_rucio_sample: Callable[[], None] | None = None):
+    """Deliver and load a ServiceX query, optionally reporting a one-file Rucio sample."""
 
     # Assume a ServiceX remote dataset.
     ds, run_local = find_dataset(ds_name)
@@ -161,6 +162,8 @@ def run_query(query, ds_name: str):
 
     # Turn it into something useful we can process!
     result_list = to_awk(sx_result)["atlas-mc-scanner"]
+    if on_rucio_sample is not None and isinstance(ds, dataset.Rucio) and ds.num_files == 1:
+        on_rucio_sample()
     logging.info(f"Received {len(result_list)} entries.")
     return result_list
 
