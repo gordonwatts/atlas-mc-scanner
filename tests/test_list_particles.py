@@ -37,3 +37,20 @@ def test_summarize_particles(monkeypatch):
     ]
 
     assert summaries == expected
+
+
+def test_summarize_particles_with_antiparticles(monkeypatch):
+    fake_data = ak.Array({"pdgid": [[-13, -13], [13, -13]]})
+    monkeypatch.setattr(list_particles, "run_query", lambda *args: fake_data)
+
+    grouped = list_particles.summarize_particles("rucio://scope:name")
+    signed = list_particles.summarize_particles("rucio://scope:name", no_abs=True)
+
+    assert [
+        (s.pdgid, s.count, s.avg_per_event, s.min_per_event, s.max_per_event)
+        for s in grouped
+    ] == [(13, 4, 2, 2, 2)]
+    assert [
+        (s.pdgid, s.count, s.avg_per_event, s.min_per_event, s.max_per_event)
+        for s in signed
+    ] == [(-13, 3, 1.5, 1, 2), (13, 1, 0.5, 0, 1)]
