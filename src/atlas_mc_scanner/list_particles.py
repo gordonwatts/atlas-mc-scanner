@@ -53,7 +53,7 @@ def summarize_particles(
     pdgid_counts = dict(zip(unique, counts))
 
     # Lets calculate the max and min particle counts for each particle id.
-    count = {pid: ak.count(result.pdgid[result.pdgid == pid], axis=1) for pid in unique}
+    count = {pid: ak.count(pdgid_list[pdgid_list == pid], axis=1) for pid in unique}
     max_count = {pid: ak.max(count[pid]) for pid in unique}
     min_count = {pid: ak.min(count[pid]) for pid in unique}
 
