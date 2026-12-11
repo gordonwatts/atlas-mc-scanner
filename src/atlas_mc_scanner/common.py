@@ -186,3 +186,10 @@ def get_pdgid_from_name_or_int(particle_name):
         return int(Particle.from_name(particle_name).pdgid)
     except Exception:
         return int(particle_name)
+
+
+def select_truth_particles(container_name: str):
+    """Select the named truth-particle container from each event."""
+    from func_adl_servicex_xaodr25 import FuncADLQueryPHYS
+
+    return FuncADLQueryPHYS().Select(lambda e: e.TruthParticles(container_name))
