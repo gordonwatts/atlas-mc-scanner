@@ -4,6 +4,8 @@ from typing import List
 
 from servicex_analysis_utils import get_structure
 
+from atlas_mc_scanner.common import find_dataset
+
 
 @dataclass
 class ContainerInfo:
@@ -15,7 +17,14 @@ class ContainerInfo:
 def execute_find_containers(data_set_name: str) -> List[ContainerInfo]:
     """Return containers that likely contain TruthParticles for the given dataset name."""
 
-    data = get_structure(data_set_name, array_out=False)
+    dataset, run_local = find_dataset(data_set_name)
+    if run_local:
+        raise ValueError(
+            "find-containers requires a Rucio dataset or a remote xAOD URL. "
+            "Local files are unsupported."
+        )
+
+    data = get_structure(dataset, array_out=False)
     assert isinstance(data, str), "Expected data to be a string"
 
     possible_types = [line for line in data.split("\n") if ".pdgId" in line]

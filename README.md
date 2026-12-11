@@ -91,7 +91,7 @@ The ATLAS decay model is complex:
 
 - Use the `particles` sub-command to list a container of truth particles
 - Use the `decays` sub-command to list the decays of a particular particle
-- Use the `find-containers` sub-command to list all containers in the file that contains `TruthParticle`s. Note this uses heuristics, so it might not be 100% correct.
+- Use the `find-containers` sub-command to find containers likely to hold `TruthParticle`s in a Rucio dataset or a remote xAOD file. Container discovery runs on remote ServiceX and requires an input the service can access.
 
 All datasets are assumed to be rucio, though you can specify a `https://xxx` for a file if you like. Obviously, they must be a file in the `xAOD` format! This code uses the `EventLoop` C++ framework, run on ServiceX to extract the information.
 

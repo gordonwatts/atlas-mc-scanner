@@ -135,7 +135,7 @@ def decays(
 
 @app.command()
 def find_containers(
-    data_set_name: str = typer.Argument(..., help="RUCIO dataset name"),
+    data_set_name: str = typer.Argument(..., help="Rucio dataset name or remote xAOD URL"),
     verbose: int = typer.Option(
         0,
         "--verbose",
