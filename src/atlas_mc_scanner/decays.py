@@ -3,12 +3,12 @@ from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
 import awkward as ak
-from func_adl_servicex_xaodr25 import FuncADLQueryPHYS
 
 from atlas_mc_scanner.common import (
     get_particle_name,
     get_pdgid_from_name_or_int,
     run_query,
+    select_truth_particles,
 )
 
 
@@ -24,12 +24,7 @@ class DecaySummary:
 
 def query(pdgid: int, container_name="TruthBSMWithDecayParticles"):
     "Build base query for MC particles"
-    query_base = FuncADLQueryPHYS()
-
-    # Establish all the various types of objects we need.
-    all_mc_particles = query_base.Select(
-        lambda e: e.TruthParticles(container_name)
-    ).Select(
+    all_mc_particles = select_truth_particles(container_name).Select(
         lambda particles: {
             "good": particles.Where(lambda p: p.pdgId() == pdgid).Where(
                 lambda p: p.hasDecayVtx()

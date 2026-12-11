@@ -3,9 +3,7 @@ import numpy as np
 from dataclasses import dataclass
 from typing import List
 
-from func_adl_servicex_xaodr25 import FuncADLQueryPHYS
-
-from atlas_mc_scanner.common import run_query, get_particle_name
+from atlas_mc_scanner.common import get_particle_name, run_query, select_truth_particles
 
 
 @dataclass
@@ -22,10 +20,7 @@ class ParticleSummary:
 
 def query(container_name="TruthBSMWithDecayParticles"):
     "Build base query for MC particles"
-    query_base = FuncADLQueryPHYS()
-
-    # Establish all the various types of objects we need.
-    all_mc_particles = query_base.Select(lambda e: e.TruthParticles(container_name))
+    all_mc_particles = select_truth_particles(container_name)
 
     # Next, fetch everything we want from them.
     result = all_mc_particles.Select(lambda e: {"pdgid": [t.pdgId() for t in e]})
