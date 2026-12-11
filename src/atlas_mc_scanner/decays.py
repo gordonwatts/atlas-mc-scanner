@@ -81,7 +81,8 @@ def execute_decay(
 
     counts_dict = defaultdict(int)
     for decay in ak.flatten(result):
-        decay_tuple = as_tuple(decay)
+        # Group decays with the same outgoing particles regardless of link order.
+        decay_tuple = tuple(sorted(as_tuple(decay)))
         counts_dict[decay_tuple] += 1
 
     unique = list(counts_dict.keys())
