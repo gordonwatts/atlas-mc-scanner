@@ -103,13 +103,13 @@ Some common errors you might see.
 
 The error message when you run is fairly straight forward. The `servicex.yaml` file (or `.servicex`) must exist in your home directory or in the current working directory.
 
-### Your dataset does not exist
+### ServiceX returns no files
 
-This is a known [bug](https://github.com/gordonwatts/atlas-mc-scanner/issues/22). There are two hints. First, the `Transform` status update will be _red_ rather than _green_. Second, you'll have a stack dump that ends with the message `IndexError: list index out of range`.
+The `particles` and `decays` commands report the dataset and exit with status 1 if ServiceX cannot deliver any files. Check that the dataset exists and that the selected truth container is present. If ServiceX gives a specific error, the command includes the reported reason. Use `-vv` for more detail.
 
 ### Bad container name
 
-You will get the same stack-dump as with the data set not existing (the `list index out of range`), and scroll up and look at the top of the crash and look for `Transform "atlas-mc-scanner" completed with failures: 1/1`. Below that will be a huge URL which points to the monitoring (it is the seocond URL in the dump). From there look for an `ERROR` and click on the second column to expand that error entry. There, under `logBody` you can see the complete output from the EventLoop job. Near the bottom you'll finally find the familiar errors:
+If the dataset exists but the transform fails, open the ServiceX monitoring link from the transform output. Look for an `ERROR` entry and expand its `logBody`. The following errors indicate a missing container.
 
 ```text
 xAOD::TEvent::connectB... WARNING No metadata available for branch: forkitover

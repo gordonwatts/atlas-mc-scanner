@@ -44,9 +44,14 @@ def particles(
 ):
     """Dump particles in the dataset."""
     set_verbosity(verbose)
+    from atlas_mc_scanner.common import ServiceXDeliveryError
     from atlas_mc_scanner.list_particles import summarize_particles
 
-    summaries = summarize_particles(data_set_name, container, no_abs)
+    try:
+        summaries = summarize_particles(data_set_name, container, no_abs)
+    except ServiceXDeliveryError as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(code=1) from error
     table = [
         (
             f"{s.pdgid:d}" if no_abs else f"{abs(s.pdgid):d}",
@@ -105,9 +110,14 @@ def decays(
 ):
     """Print out decay frequency for a particular particle."""
     set_verbosity(verbose)
+    from atlas_mc_scanner.common import ServiceXDeliveryError
     from atlas_mc_scanner.decays import execute_decay
 
-    summaries = execute_decay(data_set_name, particle_name, container)
+    try:
+        summaries = execute_decay(data_set_name, particle_name, container)
+    except ServiceXDeliveryError as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(code=1) from error
     table = []
     for s in summaries:
         if s.pdgids is None:

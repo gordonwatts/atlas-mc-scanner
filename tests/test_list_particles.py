@@ -6,7 +6,9 @@ from atlas_mc_scanner import list_particles, common
 def test_summarize_particles(monkeypatch):
     fake_data = ak.Array({"pdgid": [[13, 13], [22], []]})
 
-    monkeypatch.setattr(common, "deliver", lambda *a, **k: "dummy")
+    monkeypatch.setattr(
+        common, "deliver", lambda *a, **k: {"atlas-mc-scanner": ["output.root"]}
+    )
     monkeypatch.setattr(common, "to_awk", lambda result: {"atlas-mc-scanner": fake_data})
 
     monkeypatch.setattr(

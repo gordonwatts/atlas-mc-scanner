@@ -13,6 +13,7 @@ except ImportError:
 
 from particle import Particle
 from servicex import Sample, ServiceXSpec, dataset, deliver
+from servicex.servicex_client import ReturnValueException
 from servicex_analysis_utils import to_awk
 
 
@@ -127,6 +128,10 @@ def install_sx_local():
     return codegen_name, "local-backend", adaptor
 
 
+class ServiceXDeliveryError(RuntimeError):
+    """ServiceX could not deliver files for the requested dataset."""
+
+
 def run_query(query, ds_name: str):
     """Build a ServiceX spec from the given query and dataset."""
 
@@ -141,10 +146,11 @@ def run_query(query, ds_name: str):
         codegen_name = "atlasr22"
 
     # Build the ServiceX spec
+    sample_name = "atlas-mc-scanner"
     spec = ServiceXSpec(
         Sample=[
             Sample(
-                Name="atlas-mc-scanner",
+                Name=sample_name,
                 Dataset=ds,
                 Query=query,
                 Codegen=codegen_name,
@@ -159,8 +165,22 @@ def run_query(query, ds_name: str):
         else deliver(spec, servicex_name=backend_name)
     )
 
-    # Turn it into something useful we can process!
-    result_list = to_awk(sx_result)["atlas-mc-scanner"]
+    # ServiceX can return an empty file list or a GuardList that raises on access.
+    try:
+        has_files = bool(sx_result.get(sample_name))
+    except ReturnValueException as error:
+        logging.debug("ServiceX delivery failed", exc_info=True)
+        detail = str(error).strip().splitlines()[-1]
+        raise ServiceXDeliveryError(
+            f"ServiceX could not deliver files for {ds_name}: {detail}"
+        ) from error
+    if not has_files:
+        raise ServiceXDeliveryError(
+            f"ServiceX returned no files for {ds_name}. "
+            "Check the dataset and container name, or review the ServiceX transform logs."
+        )
+
+    result_list = to_awk(sx_result)[sample_name]
     logging.info(f"Received {len(result_list)} entries.")
     return result_list
 

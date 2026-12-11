@@ -11,7 +11,9 @@ def test_execute_decay(monkeypatch):
         }
     )
 
-    monkeypatch.setattr(common, "deliver", lambda *a, **k: "dummy")
+    monkeypatch.setattr(
+        common, "deliver", lambda *a, **k: {"atlas-mc-scanner": ["output.root"]}
+    )
     monkeypatch.setattr(common, "to_awk", lambda result: {"atlas-mc-scanner": fake_data})
 
     monkeypatch.setattr(decays, "get_pdgid_from_name_or_int", lambda name: 13)
