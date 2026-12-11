@@ -21,6 +21,10 @@ def set_verbosity(verbose: int):
     logging.basicConfig(level=level)
 
 
+def report_rucio_sample():
+    typer.echo("Results summarize a one-file Rucio sample.", err=True)
+
+
 @app.command()
 def particles(
     data_set_name: str = typer.Argument(..., help="RUCIO dataset name"),
@@ -46,7 +50,9 @@ def particles(
     set_verbosity(verbose)
     from atlas_mc_scanner.list_particles import summarize_particles
 
-    summaries = summarize_particles(data_set_name, container, no_abs)
+    summaries = summarize_particles(
+        data_set_name, container, no_abs, on_rucio_sample=report_rucio_sample
+    )
     table = [
         (
             f"{s.pdgid:d}" if no_abs else f"{abs(s.pdgid):d}",
@@ -107,7 +113,9 @@ def decays(
     set_verbosity(verbose)
     from atlas_mc_scanner.decays import execute_decay
 
-    summaries = execute_decay(data_set_name, particle_name, container)
+    summaries = execute_decay(
+        data_set_name, particle_name, container, on_rucio_sample=report_rucio_sample
+    )
     table = []
     for s in summaries:
         if s.pdgids is None:

@@ -95,6 +95,8 @@ The ATLAS decay model is complex:
 
 All datasets are assumed to be rucio, though you can specify a `https://xxx` for a file if you like. Obviously, they must be a file in the `xAOD` format! This code uses the `EventLoop` C++ framework, run on ServiceX to extract the information.
 
+For a Rucio dataset, `particles` and `decays` sample one file. Their counts and fractions describe the sampled file.
+
 ## Errors
 
 Some common errors you might see.
