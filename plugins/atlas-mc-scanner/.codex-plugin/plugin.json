@@ -1,0 +1,6 @@
+{
+  "name": "atlas-mc-scanner",
+  "version": "0.1.0",
+  "description": "Inspect ATLAS Monte Carlo truth containers, particles and decays with ServiceX MCP.",
+  "skills": "./skills/"
+}
