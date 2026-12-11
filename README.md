@@ -8,8 +8,33 @@
 ## Table of Contents
 
 - [Usage](#usage)
+- [Codex plugin](#codex-plugin)
 - [Installation](#installation)
 - [License](#license)
+
+## Codex plugin
+
+Install the marketplace and the scanner skill in Codex:
+
+```sh
+codex plugin marketplace add gordonwatts/atlas-mc-scanner
+codex plugin add atlas-mc-scanner@atlas-mc-tools
+```
+
+To try a PR checkout, use `codex plugin marketplace add .` from its root.
+Start a new session with your authenticated ServiceX HTTP MCP connection and
+ask, for example, “Using one file of this DID, list the likely truth containers”
+or “Show the decay frequencies for mu+ in TruthMuons.” The skill uses MCP
+authentication and needs no local `servicex.yaml`. Its Python helpers run with
+`uv`.
+
+Remote container discovery requires the MCP structure tool. Particle and
+decay scans need transform submission and access to the delivered ROOT files.
+The ATLAS AF gateway tested for this plugin exposed read-only ServiceX metadata
+and status. With that tool set, the skill can inspect accessible xAOD files or
+summarize previously delivered results. Local xAOD decay traversal uses Docker.
+See the [scan skill](plugins/atlas-mc-scanner/skills/scan-atlas-mc/SKILL.md)
+and [ServiceX MCP tool reference](https://github.com/maniaclab/servicex-mcp).
 
 ## Usage
 
