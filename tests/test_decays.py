@@ -36,3 +36,21 @@ def test_execute_decay(monkeypatch):
     ]
 
     assert summaries == expected
+
+
+def test_execute_decay_groups_reordered_daughters(monkeypatch):
+    fake_data = ak.Array(
+        {
+            "decay_pdgId": [[[13, -13, 13], [13, 13, -13], [13, 13, 13], [-13, 13]]],
+            "none_count": [0],
+        }
+    )
+    monkeypatch.setattr(decays, "run_query", lambda *args: fake_data)
+
+    summaries = decays.execute_decay("rucio://scope:name", "25")
+
+    assert [(row.pdgids, row.count, row.fraction) for row in summaries] == [
+        ((-13, 13, 13), 2, 0.5),
+        ((13, 13, 13), 1, 0.25),
+        ((-13, 13), 1, 0.25),
+    ]
